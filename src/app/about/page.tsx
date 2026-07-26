@@ -238,7 +238,7 @@ export default function About() {
                 Amit Dalal
               </h3>
               <p className="font-label-md text-[10px] md:text-sm text-secondary uppercase tracking-wider mt-1">
-                Founder and Senior Chess Coach
+                Senior Chess Coach
               </p>
               <p className="font-sans text-[13px] md:text-sm text-body-muted mt-3 md:mt-4 leading-relaxed max-md:text-center items-start">
                 With years of coaching experience, Amit has mentored numerous young
@@ -272,7 +272,7 @@ export default function About() {
                 Vedant Dalal
               </h3>
               <p className="font-label-md text-[10px] md:text-sm text-secondary uppercase tracking-wider mt-1">
-                Co-founder & Lead Online Chess Coach
+                Lead Online Chess Coach
               </p>
               <p className="font-sans text-[13px] md:text-sm text-body-muted mt-3 md:mt-4 leading-relaxed max-md:text-center items-start">
                 Played competitively in international tournaments and worked at
