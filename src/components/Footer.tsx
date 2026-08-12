@@ -46,7 +46,7 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://api.whatsapp.com/send/?phone=918980635996&text=Hi%21+I+am+interested+in+chess+classes.&type=phone_number&app_absent=0"
+                  href="https://api.whatsapp.com/send/?phone=916355035699&text=Hi%21+I+am+interested+in+chess+classes.&type=phone_number&app_absent=0"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-surface-bright/10 hover:bg-surface-bright/20 active:bg-surface-bright/25 transition-all p-2.5 active:scale-95"

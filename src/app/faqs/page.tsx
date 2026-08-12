@@ -60,7 +60,7 @@ const supportFaqs = [
   {
     question: "How can I contact the academy?",
     answer:
-      "Our support team is available via email at primesquarechessacademy@gmail.com. We also have a dedicated WhatsApp line (+91 8980635996) for quick student-teacher communication.",
+      "Our support team is available via email at primesquarechessacademy@gmail.com. We also have a dedicated WhatsApp line (+91 6355035699) for quick student-teacher communication.",
   },
 ];
 
