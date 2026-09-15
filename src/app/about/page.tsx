@@ -235,19 +235,17 @@ export default function About() {
             </div>
             <div className="flex flex-col max-md:items-center max-md:text-center items-start">
               <h3 className="font-headline-md text-lg md:text-2xl text-primary font-bold">
-                Amit Dalal
+                Rajendrasinh Chavada
               </h3>
               <p className="font-label-md text-[10px] md:text-sm text-secondary uppercase tracking-wider mt-1">
                 Senior Chess Coach
               </p>
               <p className="font-sans text-[13px] md:text-sm text-body-muted mt-3 md:mt-4 leading-relaxed max-md:text-center items-start">
-                With years of coaching experience, Amit has mentored numerous young
-                learners through personalized offline coaching. He is passionate
-                about teaching young minds.
+                With years of coaching experience, Rajendra Sir has made many champions which represented Gujarat at National and Internatioanl Levels.
               </p>
               <div className="mt-4 md:mt-6 flex flex-wrap gap-2 max-md:justify-center">
                 <span className="font-label-md text-[10px] md:text-xs bg-secondary/10 text-secondary px-3 py-1 rounded">
-                  <b>1540 Rating</b>
+                  <b>1864 Rating</b>
                 </span>
                 <span className="font-label-md text-[10px] md:text-xs bg-secondary/10 text-secondary px-3 py-1 rounded">
                   <b>10+ Years Experience</b>
