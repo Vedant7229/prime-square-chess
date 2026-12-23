@@ -2,15 +2,21 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Eye, KeyRound, Pencil, Plus, RefreshCw, Search, Square, UserRound } from "lucide-react";
+import { Eye, KeyRound, Pencil, Plus, RefreshCw, Search, Square, Trash2, UserRound } from "lucide-react";
 import { LEVELS, LEVEL_BADGE, type StudentRow } from "@/lib/students";
 import { inputCls } from "@/components/ui";
 import StudentForm from "./StudentForm";
 import PasswordDialog from "./PasswordDialog";
+import DeleteStudentDialog from "./DeleteStudentDialog";
 import { useLichessSync } from "./useLichessSync";
 
 type Fide = "all" | "yes" | "no";
-type Dialog = { kind: "add" } | { kind: "edit"; student: StudentRow } | { kind: "password"; student: StudentRow } | null;
+type Dialog =
+  | { kind: "add" }
+  | { kind: "edit"; student: StudentRow }
+  | { kind: "password"; student: StudentRow }
+  | { kind: "delete"; student: StudentRow }
+  | null;
 
 
 export default function StudentDirectory({
@@ -201,6 +207,13 @@ export default function StudentDirectory({
                     >
                       <KeyRound size={16} />
                     </IconBtn>
+                    <IconBtn
+                      label="Delete student"
+                      danger
+                      onClick={() => setDialog({ kind: "delete", student: s })}
+                    >
+                      <Trash2 size={16} />
+                    </IconBtn>
                   </div>
                 </td>
               </tr>
@@ -221,6 +234,7 @@ export default function StudentDirectory({
         <StudentForm key={dialog.student.id} student={dialog.student} portalUrl={portalUrl} onClose={close} />
       )}
       {dialog?.kind === "password" && <PasswordDialog student={dialog.student} portalUrl={portalUrl} onClose={close} />}
+      {dialog?.kind === "delete" && <DeleteStudentDialog student={dialog.student} onClose={close} />}
     </div>
   );
 }
@@ -229,11 +243,13 @@ function IconBtn({
   label,
   onClick,
   disabled,
+  danger,
   children,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  danger?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -243,7 +259,9 @@ function IconBtn({
       disabled={disabled}
       title={label}
       aria-label={label}
-      className="rounded-md p-2 text-primary hover:bg-surface-container-low disabled:opacity-40"
+      className={`rounded-md p-2 disabled:opacity-40 ${
+        danger ? "text-error hover:bg-error-container/60" : "text-primary hover:bg-surface-container-low"
+      }`}
     >
       {children}
     </button>

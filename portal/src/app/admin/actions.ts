@@ -207,3 +207,43 @@ export async function saveAttendance(
   refresh();
   return { ok: true, saved: rows.length };
 }
+
+/** Permanently delete a student, their cascaded data, Auth login, and stored photos. */
+export async function deleteStudent(studentId: string): Promise<Result<{ code: string }>> {
+  await requireAdmin();
+  if (!studentId) return fail("Invalid student ID.");
+
+  const supabase = await createClient();
+  const { data: s, error: fetchErr } = await supabase
+    .from("students")
+    .select("id, student_code, auth_user_id, photo_url")
+    .eq("id", studentId)
+    .single();
+  if (fetchErr || !s) return fail("Student not found.");
+
+  const { error: deleteErr } = await supabase.from("students").delete().eq("id", studentId);
+  if (deleteErr) return fail(deleteErr.message);
+
+  const admin = createAdminClient();
+
+  const { data: files } = await admin.storage.from(PHOTO_BUCKET).list(studentId);
+  const paths = new Set<string>((files ?? []).map((f) => `${studentId}/${f.name}`));
+  if (s.photo_url) paths.add(s.photo_url);
+  if (paths.size) {
+    await admin.storage.from(PHOTO_BUCKET).remove([...paths]);
+  }
+
+  let authError: string | undefined;
+  if (s.auth_user_id) {
+    const { error } = await admin.auth.admin.deleteUser(s.auth_user_id);
+    if (error && error.status !== 404) {
+      authError = error.message;
+    }
+  }
+
+  refresh();
+  if (authError) {
+    return fail(`Deleted ${s.student_code}, but could not remove login: ${authError}`);
+  }
+  return { ok: true, code: s.student_code };
+}
