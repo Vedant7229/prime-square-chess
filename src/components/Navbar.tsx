@@ -9,12 +9,13 @@ import MaterialIcon from "./MaterialIcon";
 const logoUrl =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCX-vaOihRrs0VH5_rna6FulGyZxI_cyUJ0PZrZw60ZCRBbB9-54i_1AJrIW0JJMji4S233pok-PNQUG7qewEJ6Bmd09WpKXT4_xXwG2LsgC-68Ej2GifMyHRHR_io6TUUbHQBhKBO7SJ7PPzOUZL7xDh6QvveIpBVkme0bhKuVDXvMilLkSTh4pIp1TT-VhhQqtXq1YrtVmXYH1pQt8YpMo7phmc5X3AeA9LwvxD_DOf_lvsZ6zLnn_fQzVSe-bn_AbU27tHFmQSD9";
 
-const navLinks = [
+const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "Home", href: "/" },
   { label: "Programs", href: "/programs" },
   { label: "Success Stories", href: "/success-stories" },
   { label: "About Us", href: "/about" },
   { label: "FAQs", href: "/faqs" },
+  { label: "Portal", href: "https://portal.primesquarechess.com/login", external: true },
 ];
 
 export default function Navbar() {
@@ -71,20 +72,18 @@ export default function Navbar() {
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8 justify-center mx-auto">
           {navLinks.map((link) => {
-            const isActive =
-              link.href === "/"
+            const isActive = link.external
+              ? false
+              : link.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative font-label-md text-label-md py-2 px-1 transition-all duration-300 ease-out group ${
-                  isActive
-                    ? "text-primary font-bold"
-                    : "text-on-surface-variant hover:text-primary"
-                }`}
-              >
+            const className = `relative font-label-md text-label-md py-2 px-1 transition-all duration-300 ease-out group ${
+              isActive
+                ? "text-primary font-bold"
+                : "text-on-surface-variant hover:text-primary"
+            }`;
+            const content = (
+              <>
                 <span>{link.label}</span>
                 {/* Smooth Animated Active Underline */}
                 <span
@@ -94,6 +93,15 @@ export default function Navbar() {
                       : "opacity-0 scale-x-0 group-hover:opacity-40 group-hover:scale-x-75"
                   }`}
                 />
+              </>
+            );
+            return link.external ? (
+              <a key={link.href} href={link.href} className={className}>
+                {content}
+              </a>
+            ) : (
+              <Link key={link.href} href={link.href} className={className}>
+                {content}
               </Link>
             );
           })}
@@ -133,22 +141,19 @@ export default function Navbar() {
       >
         <div className="flex flex-col gap-2 mt-6">
           {navLinks.map((link, idx) => {
-            const isActive =
-              link.href === "/"
+            const isActive = link.external
+              ? false
+              : link.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`font-headline-md text-xl md:text-2xl transition-all duration-300 py-3.5 px-4 rounded-xl flex items-center justify-between group active:scale-[0.98] ${
-                  isActive
-                    ? "text-primary font-bold bg-primary/10 shadow-xs"
-                    : "text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
-                } ${mobileMenuOpen ? "opacity-0 animate-fade-up" : ""}`}
-                style={{ animationDelay: `${idx * 50}ms` }}
-              >
+            const className = `font-headline-md text-xl md:text-2xl transition-all duration-300 py-3.5 px-4 rounded-xl flex items-center justify-between group active:scale-[0.98] ${
+              isActive
+                ? "text-primary font-bold bg-primary/10 shadow-xs"
+                : "text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
+            } ${mobileMenuOpen ? "opacity-0 animate-fade-up" : ""}`;
+            const style = { animationDelay: `${idx * 50}ms` };
+            const content = (
+              <>
                 <span>{link.label}</span>
                 <MaterialIcon
                   name="chevron_right"
@@ -156,6 +161,27 @@ export default function Navbar() {
                     isActive ? "text-primary translate-x-1" : "text-on-surface-variant/40 group-hover:translate-x-1"
                   }`}
                 />
+              </>
+            );
+            return link.external ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={className}
+                style={style}
+              >
+                {content}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={className}
+                style={style}
+              >
+                {content}
               </Link>
             );
           })}
