@@ -156,14 +156,14 @@ const testimonials = [
     parent: "Vinti Jain (IND)",
     child: "Daivik",
     quote:
-      "Our goal was simply to introduce Daivik to chess as a hobby, but the experience exceeded our expectations. The classes were engaging, and encouraged him to enjoy the game rather than feel pressured. He now plays chess regularly for fun and has developed a genuine interest in learning more. We're grateful to Amit Sir for developing his interest in chess. What started as a vacation activity has now become a meaningful hobby that he truly enjoys throughout the year.",
+      "Our goal was simply to introduce Daivik to chess as a hobby, but the experience exceeded our expectations. The classes were engaging, and encouraged him to enjoy the game rather than feel pressured. He now plays chess regularly for fun and has developed a genuine interest in learning more. We're grateful to Raju Sir for developing his interest in chess. What started as a vacation activity has now become a meaningful hobby that he truly enjoys throughout the year.",
     src: Dj,
   },
   {
     parent: "Dr. Vinay Shah (IND)",
     child: "Vraj",
     quote:
-      "Vraj has been part of Prime Square since the beginning of his chess journey. Through Amit sir's structured guidance and regular practice, he built a strong foundation and steadily improved his game. It has been wonderful to see him perform well in competitive tournaments, win several prizes, and earn his FIDE rating. Amit sir's dedication played an important role in shaping Vraj's early chess journey.",
+      "Vraj has been part of Prime Square since the beginning of his chess journey. Through Raju sir's structured guidance and regular practice, he built a strong foundation and steadily improved his game. It has been wonderful to see him perform well in competitive tournaments, win several prizes, and earn his FIDE rating. Raju sir's dedication played an important role in shaping Vraj's early chess journey.",
     src: Vs2,
   },
   {

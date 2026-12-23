@@ -37,7 +37,7 @@ export default function Footer() {
               {/* Social Icons — larger touch targets on mobile */}
               <div className="flex gap-3 md:gap-4 items-center max-md:justify-center">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/profile.php?id=61594448902275"
                   className="w-12 h-12 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-surface-bright/10 hover:bg-surface-bright/20 active:bg-surface-bright/25 transition-all p-2.5 active:scale-95"
                   aria-label="Facebook"
                 >
